@@ -1,0 +1,7 @@
+#!/bin/zsh -f
+# Finds Node 22+ even when the caller has a bare PATH, then runs the helper.
+for node in "${commands[node]}" /opt/homebrew/bin/node /usr/local/bin/node "$HOME"/.nvm/versions/node/*/bin/node(NnOn); do
+  [[ -x "$node" ]] && "$node" -e 'process.exit(+process.versions.node.split(".")[0] >= 22 ? 0 : 1)' 2>/dev/null && exec "$node" "${0:A:h}/ask-muse-net.mjs"
+done
+echo '{"type":"error","code":"unavailable","message":"brak Node.js 22 lub nowszego","sent":false}'
+exit 1
